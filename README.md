@@ -1,2 +1,20 @@
-# snowwalk-studio
-Reference-guided winter scenes: a Codex workflow and macOS 3D renderer for simulated phone-camera snow walks.
+# Snowwalk Studio · 实景参考到雪景视频
+
+一套面向 Codex / ChatGPT Work 的可复用工作流，加上一套不含校园原图、能运行的 macOS 三维渲染样板。输入自己的实景照片，或者给 Agent 一个公开地点让它找参考；输出的是**模拟手机实拍风格**的视频，不是当天现场影像。
+
+### 直接用
+
+把此仓库打开到 Codex / Work，上传参考照片或发公开地点，指示它按 [工作流](docs/workflow.md) 做。用 [任务单](examples/scene-brief.zh-CN.md) 定路线；让 Agent 先交转角前后两张预览，再导出整段。地址输入依赖 Agent 的浏览和逐地点建模，不是脚本一键抓街景，也不保证所有地址有足够的视觉资料。
+
+### 本机运行样例
+
+要求：macOS、Xcode Command Line Tools（clang++），以及 PATH 里带 libx264 的 FFmpeg。没有模型 API Key 的要求，不会联网。通用样板是虚构的湖边校园场景，材质由代码生成，**不是对实际校园的复刻**。
+
+```bash
+./render.sh --preview
+./render.sh
+```
+
+默认输出在 `renders/`。预览 360×640，完整 1080×1920；16 秒、30 fps、H.264 MP4、静音。渲染后会尝试以软件解码检查整段。源素材、渲染、地图截图不随仓库发布。
+
+**为什么不是给一张图直接变视频？** 路线、视差、遮挡可以反复验。上一版出问题就是把建筑正面当成一张平面图片；在这里门廊、柱子、玻璃门、逐级台阶和后方楼体是分开的。模型只是协助找参考、重建和质检，逐帧视频由渲染器产出。

@@ -1,0 +1,13 @@
+build/
+renders/
+inputs/
+reference/
+*.mp4
+*.mov
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.log
+.DS_Store
+.env*
